@@ -7,9 +7,8 @@ import math
 y_real = [100, 150, 200, 250, 300] # Valores reales
 y_pred = [110, 140, 210, 240, 500] # Predicciones 
 
-def rmse(y_real, y_pred):
-    # Calcular el RMSE
-    
+# Calcular el RMSE
+def rmse(y_real, y_pred):    
     n = len(y_real)
     sum_err_cuadrados = 0
     
@@ -21,10 +20,10 @@ def rmse(y_real, y_pred):
     rmse = math.sqrt(mse)
     
     return rmse
-    
-    
+
+
+#Calcular el MAE
 def mae(y_real, y_pred):
-    #Calcular el MAE
     n = len(y_real)
     sum_err_abs = 0
     
@@ -35,7 +34,8 @@ def mae(y_real, y_pred):
     mae = sum_err_abs / n
     
     return mae
-    
+
+
 __main__ = "__main__"
 if __name__ == __main__:
     # Métricas de desempeño
@@ -46,12 +46,11 @@ if __name__ == __main__:
     print(f"\nTotal de muestras: {n}")
     
     # Análisis
-    print("\nANÁLISIS")
-    print(f"\nRMSE ({rmse:.2f})")
-    print(f"\nMAE ({mae:.2f})")
-    print(f"Como podemos observar, el RMSE es mayor que el MAE. Por ende, el RMSE penalizó más el error del 500.")
-    print("\n¿Por qué es importante en predicción de dosis de medicamentos?")
-    print("Un error grande en dosis puede ser fatal, provocando sobredosis o muerte de un paciente.")
-   
-    
-    
+    print("\n---------- Resultados ----------")
+    print(f"\nRMSE: {rmse:.2f}")
+    print(f"\nMAE: {mae:.2f}")
+    print("\n\n---------- Análisis ----------")
+    print("\n1. ¿Cuál de las dos métricas penalizó más el error del último dato (el 500)?")
+    print("\nComo se observa, el RMSE es mayor que el MAE; por tanto, el RMSE penalizó más el error del 500.")
+    print("\n\n2. ¿Por qué esto es importante si estamos prediciendo, por ejemplo, dosis de medicamentos?")
+    print("\nEs importante porque en aplicaciones críticas como la dosificación de medicamentos, es crucial minimizar los errores grandes que podrían tener consecuencias graves para la salud del paciente. El RMSE, al penalizar más los errores grandes, ayuda a identificar y reducir estos errores significativos en las predicciones.")
